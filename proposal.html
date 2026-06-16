@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proposal — Website PT Sunan Rubber</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap");
+
+      @page {
+        size: A4;
+        margin: 25mm 22mm 30mm;
+        @bottom-center {
+          content: counter(page);
+          font-family: "Inter", sans-serif;
+          font-size: 10px;
+          color: #999;
+        }
+      }
+      @page:first {
+        margin: 0;
+        @bottom-center {
+          content: none;
+        }
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --green-deep: #1b3a2d;
+        --green-moss: #2d5a3e;
+        --gold: #c4a35a;
+        --gold-dark: #a8893e;
+        --graphite: #2c2c2c;
+        --graphite-light: #6b6b6b;
+        --off-white: #f8f6f0;
+        --cream: #f0ece2;
+        --white: #ffffff;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: var(--graphite);
+        background: var(--off-white);
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+      }
+
+      /* ===== COVER ===== */
+      .cover {
+        min-height: 100vh;
+        background: linear-gradient(
+          135deg,
+          var(--green-deep) 0%,
+          var(--green-moss) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 60px 40px;
+        position: relative;
+        overflow: hidden;
+        page: cover;
+        break-after: page;
+      }
+      .cover::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .cover-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+      }
+      .cover-label {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 12px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 24px;
+      }
+      .cover h1 {
+        font-size: 52px;
+        color: var(--white);
+        margin-bottom: 8px;
+        line-height: 1.1;
+      }
+      .cover h1 .gold {
+        color: var(--gold);
+      }
+      .cover .subtitle {
+        font-size: 20px;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 40px;
+        font-weight: 400;
+      }
+      .cover .divider {
+        width: 60px;
+        height: 2px;
+        background: var(--gold);
+        margin: 0 auto 40px;
+      }
+      .cover .meta {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.8;
+      }
+      .cover .meta strong {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      /* ===== CONTENT ===== */
+      .content {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 40px 80px;
+      }
+
+      .toc {
+        background: var(--white);
+        border: 1px solid var(--cream);
+        border-radius: 16px;
+        padding: 40px 48px;
+        margin-bottom: 48px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        break-inside: avoid;
+      }
+      .toc h2 {
+        font-size: 18px;
+        color: var(--green-deep);
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .toc ol {
+        list-style: none;
+        counter-reset: item;
+      }
+      .toc ol li {
+        counter-increment: item;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--cream);
+        font-size: 15px;
+      }
+      .toc ol li:last-child {
+        border-bottom: none;
+      }
+      .toc ol li::before {
+        content: counters(item, ".") ". ";
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 600;
+        color: var(--gold-dark);
+        margin-right: 8px;
+      }
+
+      /* ===== SECTIONS ===== */
+      .section {
+        margin-bottom: 48px;
+        break-inside: avoid;
+      }
+      .section-number {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold-dark);
+        margin-bottom: 8px;
+      }
+      .section h2 {
+        font-size: 28px;
+        color: var(--green-deep);
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--cream);
+      }
+      .section h3 {
+        font-size: 18px;
+        color: var(--graphite);
+        margin: 24px 0 10px;
+      }
+      .section h4 {
+        font-size: 15px;
+        color: var(--green-moss);
+        margin: 16px 0 6px;
+      }
+      .section p {
+        font-size: 14px;
+        color: var(--graphite);
+        margin-bottom: 12px;
+        line-height: 1.8;
+      }
+      .section ul,
+      .section ol {
+        margin: 8px 0 16px;
+        padding-left: 24px;
+      }
+      .section li {
+        font-size: 14px;
+        color: var(--graphite);
+        margin-bottom: 6px;
+        line-height: 1.7;
+      }
+
+      /* ===== FEATURE GRID ===== */
+      .feature-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .feature-card {
+        background: var(--white);
+        border: 1px solid var(--cream);
+        border-radius: 10px;
+        padding: 20px;
+        break-inside: avoid;
+      }
+      .feature-card .icon {
+        font-size: 20px;
+        margin-bottom: 6px;
+      }
+      .feature-card h4 {
+        font-size: 14px;
+        margin: 0 0 4px;
+        color: var(--green-deep);
+      }
+      .feature-card p {
+        font-size: 12px;
+        margin: 0;
+        color: var(--graphite-light);
+        line-height: 1.5;
+      }
+
+      /* ===== TECH STACK ===== */
+      .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 16px 0;
+      }
+      .tech-badge {
+        background: var(--white);
+        border: 1px solid var(--cream);
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--graphite);
+      }
+      .tech-badge .highlight {
+        color: var(--green-deep);
+        font-weight: 600;
+      }
+
+      /* ===== COLOR PALETTE ===== */
+      .palette {
+        display: flex;
+        gap: 16px;
+        margin: 16px 0;
+        flex-wrap: wrap;
+      }
+      .palette-item {
+        text-align: center;
+      }
+      .palette-swatch {
+        width: 64px;
+        height: 64px;
+        border-radius: 10px;
+        margin-bottom: 4px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+      }
+      .palette-label {
+        font-size: 10px;
+        color: var(--graphite-light);
+      }
+
+      /* ===== STEPS ===== */
+      .steps {
+        margin: 20px 0;
+      }
+      .step {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 16px;
+        padding: 20px;
+        background: var(--white);
+        border: 1px solid var(--cream);
+        border-radius: 10px;
+        break-inside: avoid;
+      }
+      .step-number {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--gold);
+        flex-shrink: 0;
+        width: 40px;
+        line-height: 1;
+      }
+      .step-content {
+        flex: 1;
+      }
+      .step-content h4 {
+        margin: 0 0 4px;
+        font-size: 14px;
+      }
+      .step-content p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--graphite-light);
+      }
+      .step-content code {
+        display: inline-block;
+        background: var(--cream);
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 12px;
+        color: var(--graphite);
+      }
+
+      /* ===== PAGE LIST ===== */
+      .page-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 24px;
+        margin: 12px 0;
+      }
+      .page-list li {
+        font-size: 13px;
+      }
+
+      /* ===== COST TABLE ===== */
+      .cost-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 13px;
+      }
+      .cost-table th {
+        background: var(--green-deep);
+        color: var(--white);
+        text-align: left;
+        padding: 10px 14px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .cost-table th:first-child {
+        border-radius: 6px 0 0 0;
+      }
+      .cost-table th:last-child {
+        border-radius: 0 6px 0 0;
+      }
+      .cost-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--cream);
+      }
+      .cost-table tr:nth-child(even) td {
+        background: rgba(0, 0, 0, 0.02);
+      }
+      .cost-table .total td {
+        font-weight: 600;
+        color: var(--green-deep);
+        border-top: 2px solid var(--green-deep);
+        background: rgba(27, 58, 45, 0.04);
+      }
+
+      /* ===== HIGHLIGHT BOX ===== */
+      .highlight-box {
+        background: var(--white);
+        border-left: 4px solid var(--gold);
+        border-radius: 0 10px 10px 0;
+        padding: 20px;
+        margin: 20px 0;
+        break-inside: avoid;
+      }
+      .highlight-box p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--graphite-light);
+      }
+
+      /* ===== FOOTER ===== */
+      .proposal-footer {
+        margin-top: 60px;
+        padding-top: 32px;
+        border-top: 1px solid var(--cream);
+        text-align: center;
+        break-inside: avoid;
+      }
+      .proposal-footer p {
+        font-size: 12px;
+        color: var(--graphite-light);
+        margin-bottom: 4px;
+      }
+      .proposal-footer .brand {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--green-deep);
+      }
+
+      /* ===== PRINT ===== */
+      @media print {
+        html {
+          font-size: 11pt;
+        }
+        body {
+          background: white;
+        }
+        .cover {
+          min-height: 100vh;
+        }
+        .content {
+          max-width: 100%;
+          padding: 0;
+        }
+        .section {
+          break-inside: avoid;
+        }
+        .feature-grid {
+          break-inside: avoid;
+        }
+        .tech-stack {
+          break-inside: avoid;
+        }
+        .cost-table {
+          break-inside: avoid;
+        }
+        .steps {
+          break-inside: avoid;
+        }
+        .highlight-box {
+          break-inside: avoid;
+        }
+        .feature-card {
+          break-inside: avoid;
+        }
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 768px) {
+        .cover {
+          min-height: 80vh;
+        }
+        .cover h1 {
+          font-size: 32px;
+        }
+        .content {
+          padding: 24px 16px 60px;
+        }
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+        .page-list {
+          grid-template-columns: 1fr;
+        }
+        .step {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .toc {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ COVER ============ -->
+    <section class="cover">
+      <div class="cover-content">
+        <div class="cover-label">Proposal Website</div>
+        <h1>PT Sunan <span class="gold">Rubber</span></h1>
+        <p class="subtitle">
+          Company Profile Website — Modern, Professional, Manageable
+        </p>
+        <div class="divider"></div>
+        <div class="meta">
+          <strong>Disusun oleh:</strong> Arizli Romadhon<br />
+          <strong>Tanggal:</strong> Juni 2026<br />
+          <strong>Versi:</strong> 1.0<br />
+          <strong>Masa berlaku penawaran:</strong> 7 hari
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTENT ============ -->
+    <div class="content">
+      <!-- TOC -->
+      <div class="toc">
+        <h2>Daftar Isi</h2>
+        <ol>
+          <li>Pendahuluan</li>
+          <li>Tentang Proyek</li>
+          <li>Fitur &amp; Halaman Website</li>
+          <li>Desain &amp; Tema Visual</li>
+          <li>Teknologi yang Digunakan</li>
+          <li>Sanity CMS — Panduan Penggunaan</li>
+          <li>Deployment &amp; Hosting</li>
+          <li>Rincian Biaya</li>
+          <li>Dukungan &amp; Pemeliharaan</li>
+          <li>Penutup</li>
+        </ol>
+      </div>
+
+      <!-- 1 -->
+      <div class="section" id="1">
+        <div class="section-number">Bab 1</div>
+        <h2>Pendahuluan</h2>
+        <p>
+          PT Sunan Rubber adalah perusahaan crumb rubber nasional yang telah
+          berdiri sejak 1949. Sebagai produsen SIR 20 dengan kapasitas 35.000
+          ton per tahun dan lebih dari 400 tenaga kerja, perusahaan memerlukan
+          kehadiran digital yang mencerminkan kredibilitas, pengalaman, dan
+          kualitas yang telah dibangun selama lebih dari tujuh dekade.
+        </p>
+        <p>
+          Proposal ini mengajukan pembangunan
+          <strong>Company Profile Website</strong> yang modern, responsif, dan
+          mudah dikelola secara mandiri melalui <strong>Sanity CMS</strong>.
+          Website dirancang untuk menjadi pusat informasi perusahaan, portofolio
+          produk, serta media komunikasi dengan mitra bisnis dan calon
+          pelanggan.
+        </p>
+        <div class="highlight-box" style="border-left-color: #c0392b">
+          <p>
+            <strong>⚠️ Perhatian:</strong> Website demo ini sudah aktif dan bisa
+            diakses sekarang. Namun bersifat <strong>sementara</strong> — akan
+            <strong>ditakedown dalam 7 hari</strong> jika tidak ada konfirmasi
+            penerimaan penawaran. Hubungi kami sebelum batas waktu untuk
+            mengamankan website ini.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="section" id="2">
+        <div class="section-number">Bab 2</div>
+        <h2>Tentang Proyek</h2>
+        <h3>Tujuan</h3>
+        <ul>
+          <li>Menghadirkan identitas digital profesional PT Sunan Rubber</li>
+          <li>
+            Menyediakan informasi lengkap mengenai perusahaan, produk,
+            sertifikasi, dan pencapaian
+          </li>
+          <li>
+            Memudahkan mitra bisnis untuk menghubungi dan mengajukan kerja sama
+          </li>
+          <li>
+            Memperkuat kredibilitas melalui penyajian sertifikasi, galeri
+            aktivitas, dan berita terkini
+          </li>
+        </ul>
+        <h3>Target Audiens</h3>
+        <ul>
+          <li>Mitra bisnis nasional dan internasional (importir karet)</li>
+          <li>
+            Calon pelanggan yang membutuhkan informasi produk crumb rubber
+          </li>
+          <li>Pencari kerja yang ingin bergabung dengan perusahaan</li>
+          <li>Masyarakat umum dan stakeholder industri karet</li>
+        </ul>
+      </div>
+
+      <!-- 3 -->
+      <div class="section" id="3">
+        <div class="section-number">Bab 3</div>
+        <h2>Fitur &amp; Halaman Website</h2>
+
+        <h3>Halaman Website</h3>
+        <div class="page-list">
+          <ul>
+            <li>
+              <strong>Beranda</strong> — Hero, Statistik, Produk, Keunggulan,
+              Berita
+            </li>
+            <li>
+              <strong>Tentang</strong> — Profil, Visi-Misi, Timeline Sejarah
+              1949–2020
+            </li>
+            <li>
+              <strong>Sertifikasi</strong> — Sertifikasi Mutu &amp; Penghargaan
+              + Lightbox
+            </li>
+            <li><strong>Galeri</strong> — Filter kategori + Lightbox foto</li>
+            <li><strong>News</strong> — Daftar berita + filter kategori</li>
+          </ul>
+          <ul>
+            <li>
+              <strong>News Detail</strong> — Konten + Social Share + Berita
+              Terkait
+            </li>
+            <li>
+              <strong>Produk</strong> — 5 landing page (SIR 20, 3L, 5, 10, 50)
+            </li>
+            <li>
+              <strong>Karir</strong> — Budaya perusahaan + Lowongan + Lamaran
+            </li>
+            <li><strong>Kontak</strong> — Info kantor + Form kontak API</li>
+            <li><strong>404</strong> — Halaman tidak ditemukan kustom</li>
+          </ul>
+        </div>
+
+        <h3>Fitur Unggulan</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="icon">📱</div>
+            <h4>Tampil Rapi di Semua Layar</h4>
+            <p>
+              Website menyesuaikan otomatis — nyaman dilihat dari HP, tablet,
+              atau komputer
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">⚡</div>
+            <h4>Akses Super Cepat</h4>
+            <p>
+              Halaman sudah siap sebelum dikunjungi — tidak perlu menunggu
+              proses loading
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">🔍</div>
+            <h4>Mudah Ditemukan di Google</h4>
+            <p>
+              Setiap halaman punya judul &amp; deskripsi khusus; dilengkapi peta
+              situs otomatis
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">📊</div>
+            <h4>Tampil Kaya di Hasil Pencarian</h4>
+            <p>
+              Google bisa menampilkan info perusahaan, produk, dan berita
+              langsung di halaman hasil pencarian
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">📝</div>
+            <h4>Konten Bisa Diubah Sendiri</h4>
+            <p>
+              Tim PT Sunan Rubber bisa menambah/mengedit berita, produk, galeri,
+              dan lowongan tanpa perlu programmer
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">📬</div>
+            <h4>Pesan Otomatis ke Email</h4>
+            <p>
+              Setiap pengiriman form kontak langsung masuk ke email perusahaan
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">💬</div>
+            <h4>Chat Langsung WhatsApp</h4>
+            <p>
+              Tombol WhatsApp tetap terlihat di semua halaman — memudahkan calon
+              mitra menghubungi
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">⬆️</div>
+            <h4>Tombol Kembali ke Atas</h4>
+            <p>
+              Navigasi satu klik kembali ke atas, nyaman untuk halaman panjang
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">🔗</div>
+            <h4>Bagikan ke Media Sosial</h4>
+            <p>
+              Setiap berita bisa langsung dibagikan ke Facebook, Twitter, atau
+              LinkedIn
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">📍</div>
+            <h4>Navigasi Jejak Halaman</h4>
+            <p>Pengunjung tahu posisinya di website — memudahkan eksplorasi</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">📸</div>
+            <h4>Tampilan Gambar Fullscreen</h4>
+            <p>
+              Klik gambar sertifikat atau galeri untuk melihat dalam ukuran
+              besar dan jelas
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">🔐</div>
+            <h4>Panel CMS Terproteksi</h4>
+            <p>
+              Hanya tim yang diundang yang bisa masuk ke panel pengaturan konten
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="section" id="4">
+        <div class="section-number">Bab 4</div>
+        <h2>Desain &amp; Tema Visual</h2>
+        <p>
+          Tema <strong>"Modern Industrial &amp; Elegan"</strong> — memadukan
+          kesan kokoh industri karet dengan tampilan profesional yang bersih dan
+          modern.
+        </p>
+
+        <h3>Palet Warna</h3>
+        <div class="palette">
+          <div class="palette-item">
+            <div class="palette-swatch" style="background: #1b3a2d"></div>
+            <div class="palette-label">Green Deep<br />#1B3A2D</div>
+          </div>
+          <div class="palette-item">
+            <div class="palette-swatch" style="background: #2d5a3e"></div>
+            <div class="palette-label">Green Moss<br />#2D5A3E</div>
+          </div>
+          <div class="palette-item">
+            <div class="palette-swatch" style="background: #c4a35a"></div>
+            <div class="palette-label">Gold<br />#C4A35A</div>
+          </div>
+          <div class="palette-item">
+            <div class="palette-swatch" style="background: #a8893e"></div>
+            <div class="palette-label">Gold Dark<br />#A8893E</div>
+          </div>
+          <div class="palette-item">
+            <div class="palette-swatch" style="background: #2c2c2c"></div>
+            <div class="palette-label">Graphite<br />#2C2C2C</div>
+          </div>
+          <div class="palette-item">
+            <div class="palette-swatch" style="background: #f8f6f0"></div>
+            <div class="palette-label">Off White<br />#F8F6F0</div>
+          </div>
+          <div class="palette-item">
+            <div class="palette-swatch" style="background: #f0ece2"></div>
+            <div class="palette-label">Cream<br />#F0ECE2</div>
+          </div>
+        </div>
+
+        <h3>Tipografi</h3>
+        <ul>
+          <li>
+            <strong>Space Grotesk</strong> — Headline &amp; judul (modern, bold,
+            industrial vibe)
+          </li>
+          <li>
+            <strong>Inter</strong> — Body text (sangat terbaca di layar, optimal
+            untuk teks panjang)
+          </li>
+        </ul>
+
+        <h3>Gaya Visual</h3>
+        <ul>
+          <li>Gradient overlay hijau tua pada gambar latar</li>
+          <li>Pattern grid/dot halus pada section background</li>
+          <li>Tombol dengan efek hover: translate + shadow</li>
+          <li>Kartu dengan border cream, hover shadow, dan efek scale</li>
+          <li>Animasi smooth pada transisi (duration 300–700ms)</li>
+        </ul>
+      </div>
+
+      <!-- 5 -->
+      <div class="section" id="5">
+        <div class="section-number">Bab 5</div>
+        <h2>Teknologi yang Digunakan</h2>
+
+        <p>
+          Website ini dibangun di atas fondasi teknologi modern yang saling
+          terintegrasi:
+        </p>
+
+        <div class="tech-stack">
+          <div class="tech-badge">⚛️ Framework website modern &amp; cepat</div>
+          <div class="tech-badge">🛡️ Kode lebih aman &amp; minim error</div>
+          <div class="tech-badge">🎨 Desain rapi &amp; konsisten</div>
+          <div class="tech-badge">📝 Panel pengelola konten (CMS)</div>
+          <div class="tech-badge">🌐 Hosting online 24 jam</div>
+          <div class="tech-badge">📧 Pengirim email otomatis</div>
+        </div>
+
+        <h3>Cara Kerja Website</h3>
+        <p>
+          Seluruh halaman website — berita, produk, profil, galeri, dan
+          sertifikasi — <strong>sudah disiapkan sebelumnya</strong> saat pertama
+          kali diunggah ke server. Akibatnya, ketika pengunjung membuka website,
+          halaman langsung tampil tanpa perlu menunggu proses loading. Ini yang
+          membuat website terasa sangat cepat.
+        </p>
+        <p>
+          Konten dikelola melalui <strong>Sanity CMS</strong> (panel admin
+          khusus). Tim PT Sunan Rubber bisa mengubah teks, gambar, atau menambah
+          berita kapan saja. Jika suatu saat data di CMS kosong, website tetap
+          bisa menampilkan informasi yang sudah ada — jadi tidak pernah terlihat
+          rusak di mata pengunjung.
+        </p>
+
+        <h3>Optimasi &amp; Performa</h3>
+        <ul>
+          <li>
+            <strong>Gambar otomatis diperkecil</strong> — Foto yang diunggah ke
+            website secara otomatis diubah ke ukuran dan format terbaru sehingga
+            halaman tetap cepat terbuka, tanpa mengurangi kualitas visual
+          </li>
+          <li>
+            <strong>Gambar hanya dimuat saat diperlukan</strong> — Gambar di
+            luar layar tidak akan dimuat sampai pengunjung menggulung ke
+            posisinya, menghemat kuota data
+          </li>
+          <li>
+            <strong>Ramah mesin pencari</strong> — Setiap halaman memiliki judul
+            dan deskripsi unik, serta peta situs otomatis yang memudahkan Google
+            mengindeks seluruh konten website
+          </li>
+          <li>
+            <strong>Info perusahaan tampil langsung di hasil pencarian</strong>
+            — Google bisa menampilkan nama perusahaan, produk, berita, dan
+            lowongan pekerjaan langsung di halaman hasil pencarian tanpa perlu
+            membuka website
+          </li>
+        </ul>
+      </div>
+
+      <!-- 6 -->
+      <div class="section" id="6">
+        <div class="section-number">Bab 6</div>
+        <h2>Sanity CMS — Panduan Penggunaan</h2>
+        <p>
+          Sanity CMS adalah platform pengelola konten modern yang memungkinkan
+          tim PT Sunan Rubber untuk mengupdate konten website secara mandiri
+          <strong>tanpa perlu menyentuh kode</strong>.
+        </p>
+
+        <div class="highlight-box">
+          <p>
+            <strong>Akses Studio:</strong> Buka
+            <code>https://sunan-rubber.vercel.app/studio</code> dan login dengan
+            email yang telah diundang ke project Sanity.
+          </p>
+        </div>
+
+        <h3>Struktur Konten</h3>
+        <p>Terdapat 8 tipe konten yang bisa dikelola:</p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">01</div>
+            <div class="step-content">
+              <h4>Company Info</h4>
+              <p>
+                Mengatur teks hero, deskripsi perusahaan, visi-misi, alamat
+                kantor pusat &amp; pabrik, nomor telepon, dan email. Muncul di
+                halaman Beranda, Tentang, dan Kontak.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">02</div>
+            <div class="step-content">
+              <h4>Timeline Event</h4>
+              <p>
+                Menambahkan atau mengedit momen sejarah perusahaan. Setiap momen
+                memiliki tahun, judul, deskripsi, dan gambar. Muncul di halaman
+                Tentang sebagai garis waktu sejarah.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">03</div>
+            <div class="step-content">
+              <h4>Product</h4>
+              <p>
+                Mengelola data produk crumb rubber. Setiap produk memiliki nama,
+                tautan halaman sendiri, deskripsi, spesifikasi teknis, dan
+                gambar. Muncul di Beranda dan halaman detail masing-masing
+                produk.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">04</div>
+            <div class="step-content">
+              <h4>News Article</h4>
+              <p>
+                Menulis dan mempublikasikan berita atau artikel. Setiap artikel
+                memiliki judul, kategori, tanggal, gambar, ringkasan, dan konten
+                lengkap. Muncul di halaman News dengan filter kategori.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">05</div>
+            <div class="step-content">
+              <h4>Job Listing</h4>
+              <p>
+                Memasukkan lowongan pekerjaan baru. Setiap lowongan memiliki
+                judul, lokasi, tipe (Full-time/Contract), deskripsi, dan daftar
+                persyaratan. Muncul di halaman Karir.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">06</div>
+            <div class="step-content">
+              <h4>Advantage</h4>
+              <p>
+                Mengelola poin-poin keunggulan perusahaan (6 kartu di halaman
+                Beranda). Setiap poin memiliki judul, deskripsi, dan urutan
+                tampilan.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">07</div>
+            <div class="step-content">
+              <h4>Certification</h4>
+              <p>
+                Menambahkan sertifikasi mutu dan penghargaan. Setiap item
+                memiliki judul, kategori (Sertifikasi Mutu / Penghargaan),
+                tahun, penerbit, deskripsi, dan gambar. Muncul di halaman
+                Sertifikasi dengan lightbox.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">08</div>
+            <div class="step-content">
+              <h4>Gallery</h4>
+              <p>
+                Mengelola foto-foto kegiatan perusahaan. Setiap item memiliki
+                judul, kategori, dan gambar. Muncul di halaman Galeri dengan
+                filter kategori dan tampilan lightbox.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3>Cara Mengupdate Konten</h3>
+        <ol>
+          <li>
+            <strong>Login</strong> ke Sanity Studio di <code>/studio</code>
+          </li>
+          <li>Pilih tipe konten yang ingin diubah (misal: "News Article")</li>
+          <li>
+            Klik <strong>"Create new"</strong> untuk membuat baru, atau klik
+            judul yang ada untuk mengedit
+          </li>
+          <li>Isi field yang tersedia — teks, gambar, kategori, dsb.</li>
+          <li>
+            Klik <strong>"Publish"</strong> untuk menyimpan dan menayangkan
+            perubahan
+          </li>
+          <li>Website akan otomatis diperbarui (biasanya 1–2 menit)</li>
+        </ol>
+        <div class="highlight-box">
+          <p>
+            <strong>Catatan:</strong> Setelah publish di Sanity, perubahan akan
+            muncul di website dalam 1–2 menit. Untuk mempercepat, bisa tekan
+            tombol Redeploy dari dashboard Vercel.
+          </p>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="section" id="7">
+        <div class="section-number">Bab 7</div>
+        <h2>Deployment &amp; Hosting</h2>
+
+        <h3>Platform Hosting</h3>
+        <p>
+          Website di-hosting di <strong>Vercel</strong> — platform yang
+          dirancang khusus agar website cepat dan stabil. Paket gratis sudah
+          lebih dari cukup karena:
+        </p>
+        <ul>
+          <li>
+            Sebagian besar halaman
+            <strong>sudah siap sebelum dikunjungi</strong> — tidak perlu
+            diproses ulang setiap ada yang membuka
+          </li>
+          <li>
+            Hanya form kontak yang perlu diproses saat itu juga — itupun
+            pemakaiannya sangat ringan
+          </li>
+          <li>
+            Gambar sudah dioptimalkan dari sistem penyimpanan — tidak perlu
+            diproses lagi oleh server
+          </li>
+          <li>
+            Kapasitas 100 GB per bulan — sangat cukup untuk website profil
+            perusahaan
+          </li>
+        </ul>
+
+        <h3>Domain</h3>
+        <p>
+          Vercel menyediakan subdomain gratis <code>*.vercel.app</code>. Untuk
+          domain kustom (misal: <code>sunanrubber.com</code>), Vercel
+          menyediakan fitur DNS management gratis. Cukup beli domain dan arahkan
+          nameserver ke Vercel.
+        </p>
+
+        <h3>Update Otomatis</h3>
+        <p>
+          Setelah terhubung dengan repositori kode, setiap perubahan yang
+          disimpan akan otomatis membangun ulang dan memperbarui website. Tidak
+          perlu campur tangan manual.
+        </p>
+      </div>
+
+      <!-- 8 -->
+      <div class="section" id="8">
+        <div class="section-number">Bab 8</div>
+        <h2>Rincian Biaya</h2>
+
+        <h3>Biaya Pengembangan (Satu Kali)</h3>
+        <table class="cost-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Keterangan</th>
+              <th>Biaya</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Desain &amp; Pengembangan Website</td>
+              <td>
+                10 halaman + halaman detail produk &amp; berita, fully
+                responsive
+              </td>
+              <td>Rp 700.000</td>
+            </tr>
+            <tr>
+              <td>Integrasi Sanity CMS</td>
+              <td>8 tipe konten, panel admin, data cadangan</td>
+              <td>Rp 300.000</td>
+            </tr>
+            <tr>
+              <td>Formulir Kontak Otomatis</td>
+              <td>Pengiriman pesan ke email perusahaan</td>
+              <td>Rp 200.000</td>
+            </tr>
+            <tr>
+              <td>SEO &amp; Optimasi</td>
+              <td>Judul/deskripsi per halaman, peta situs, data Google</td>
+              <td>Rp 200.000</td>
+            </tr>
+            <tr>
+              <td>Konfigurasi &amp; Upload</td>
+              <td>Setup hosting, domain, email, dan peluncuran</td>
+              <td>Rp 100.000</td>
+            </tr>
+            <tr class="total">
+              <td colspan="2"><strong>Total Pengembangan</strong></td>
+              <td><strong>Rp 1.500.000</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Biaya Bulanan (Berulang)</h3>
+        <table class="cost-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Keterangan</th>
+              <th>Biaya</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Vercel Hosting</td>
+              <td>Paket Hobby (100 GB bandwidth, 600 min build)</td>
+              <td>Gratis</td>
+            </tr>
+            <tr>
+              <td>Sanity CMS</td>
+              <td>Paket Free (100k requests, 1 GB assets)</td>
+              <td>Gratis</td>
+            </tr>
+            <tr>
+              <td>Domain (.com)</td>
+              <td>Rata-rata Rp150.000–300.000/tahun</td>
+              <td>±Rp20.000/bln</td>
+            </tr>
+            <tr>
+              <td>SMTP Email</td>
+              <td>Bisa pakai Gmail gratis atau SMTP hosting</td>
+              <td>Gratis–Rp50.000</td>
+            </tr>
+            <tr>
+              <td>Pemeliharaan &amp; Support</td>
+              <td>Backup, monitoring, bantuan teknis (opsional)</td>
+              <td>Rp 200.000/bln</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p
+          style="margin-top: 8px; font-size: 13px; color: var(--graphite-light)"
+        >
+          <em
+            >* Biaya pengembangan dan pemeliharaan dapat disesuaikan dengan
+            kebutuhan.</em
+          >
+        </p>
+      </div>
+
+      <!-- 9 -->
+      <div class="section" id="9">
+        <div class="section-number">Bab 9</div>
+        <h2>Dukungan &amp; Pemeliharaan</h2>
+        <p>
+          Setelah website selesai dan di-deploy, berikut layanan dukungan yang
+          disediakan:
+        </p>
+        <ul>
+          <li>
+            <strong>Dokumentasi</strong> — Panduan tertulis cara menggunakan
+            CMS, lengkap dengan panduan gambar
+          </li>
+          <li>
+            <strong>Garansi Perbaikan</strong> — Perbaikan bug atau issues dalam
+            30 hari pertama setelah deploy
+          </li>
+          <li>
+            <strong>Support via WhatsApp/Email</strong> — Konsultasi ringan
+            terkait website
+          </li>
+        </ul>
+
+        <h3>Opsi Pemeliharaan Berlangganan</h3>
+        <ul>
+          <li>
+            <strong>Basic</strong> — Monitoring uptime, backup konten, support
+            email (1x8 jam)
+          </li>
+          <li>
+            <strong>Standard</strong> — Basic + update konten berkala,
+            penambahan halaman minor, support 2x8 jam
+          </li>
+          <li>
+            <strong>Premium</strong> — Standard + prioritas response,
+            maintenance rutin, optimasi performa
+          </li>
+        </ul>
+      </div>
+
+      <!-- 10 -->
+      <div class="section" id="10">
+        <div class="section-number">Bab 10</div>
+        <h2>Penutup</h2>
+        <p>
+          Website ini dibangun dengan pendekatan
+          <strong>modern, profesional, dan berkelanjutan</strong>. Dengan Sanity
+          CMS, tim PT Sunan Rubber memiliki kendali penuh atas konten website
+          tanpa ketergantungan pada pengembang. Teknologi yang digunakan
+          memastikan performa cepat, ramah mesin pencari, dan biaya operasional
+          minimal.
+        </p>
+        <p>
+          Kami percaya website ini akan menjadi aset digital yang berharga bagi
+          PT Sunan Rubber dalam memperkuat citra perusahaan, menjangkau mitra
+          bisnis baru, dan menyajikan informasi secara profesional kepada
+          seluruh pemangku kepentingan.
+        </p>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="proposal-footer">
+        <p class="brand">PT Sunan Rubber — Proposal Website</p>
+        <p>Hormat kami,</p>
+        <p style="margin-top: 24px"><strong>Arizli Romadhon</strong></p>
+        <p>089526794973 &nbsp;|&nbsp; arielromadhon07@gmail.com</p>
+      </div>
+    </div>
+  </body>
+</html>

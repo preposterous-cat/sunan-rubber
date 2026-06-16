@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter } from "next/font/google"
 import "./globals.css"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
+import ProposalButton from "@/components/ProposalButton"
 import WhatsAppButton from "@/components/WhatsAppButton"
 import BackToTop from "@/components/BackToTop"
 
@@ -62,6 +63,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <ProposalButton />
         <WhatsAppButton />
         <BackToTop />
       </body>
